@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Digital Clock</title>
+    <style>
+        /* CSS অংশ: ডিজাইন এবং লুক */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a1a2e 0%, #0f0f1a 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .clock-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .clock-card:hover {
+            transform: scale(1.02);
+        }
+
+        #time {
+            font-size: 85px;
+            font-weight: 800;
+            color: #00d2ff;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+            letter-spacing: 5px;
+        }
+
+        #date {
+            font-size: 22px;
+            color: #ffffff;
+            margin-top: 15px;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .label {
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-card">
+        <span class="label">Current Time</span>
+        <div id="time">00:00:00</div>
+        <div id="date">Loading Date...</div>
+    </div>
+
+    <script>
+        // JavaScript অংশ: কার্যকারিতা
+        function showTime() {
+            const now = new Date();
+            
+            // সময় ফরম্যাট করা
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            
+            // ২ ডিজিট নিশ্চিত করা (যেমন: 09)
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            const timeString = h + ":" + m + ":" + s;
+            document.getElementById("time").innerText = timeString;
+
+            // তারিখ ফরম্যাট করা (বাংলায়)
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('bn-BD', options);
+            document.getElementById("date").innerText = dateString;
+
+            // প্রতি সেকেন্ডে আপডেট হবে
+            setTimeout(showTime, 1000);
+        }
+
+        showTime(); // ফাংশন কল
+    </script>
+</body>
+</html>
